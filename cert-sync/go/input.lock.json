@@ -1,17 +1,14 @@
 {
-  "schemaVersion": 1,
-  "service": "cert-sync",
-  "platform": "linux/amd64",
-  "binaryURL": "https://github.com/joysun99/neptu-images/releases/download/cert-sync-input-d591f32/gds-cert-linux-amd64",
   "binaryBytes": 11387040,
-  "binarySHA256": "39b23c9d79239ed3be4207d68af5b9cdab9270c8bd108dded71d3271232dea8d",
-  "sourceCommit": "d591f32f4ff115419ecdbe0cda9682e6c82e692c",
-  "sourceTree": "52bb8a7cfd0ca623dfd84c35077272660969f9523265aaab2f065f590e30e347",
-  "sourceDirty": false,
-  "sourceTreeAlgorithm": "sha256-git-ls-tree-rz-full-tree",
-  "version": "0.1.0-rc.9",
+  "binarySHA256": "a5713e6b581f079085690192f18f6bd36d08ec6068a37eb79aa62e37caedff3b",
+  "binaryURL": "https://github.com/joysun99/neptu-images/releases/download/cert-sync-input-e18ace7/gds-cert-linux-amd64",
+  "candidateManifestSHA256": "b7c11bbf2a523e860b28b08cda75c707d48a6568f14794f2b7d8312f4408f9c3",
+  "capabilityProfile": "gds-global-cert-sync-capabilities-v5",
+  "createdAt": 1795341275,
   "goVersion": "go1.27.3",
-  "createdAt": 1795257179,
+  "imagePackage": "ghcr.io/joysun99/neptu-cert-sync",
+  "imageTagPrefix": "go-git-",
+  "inputContract": "Reviewed cert-only static binary and public licenses; no application source, settings, credentials, node keys or production data.",
   "licenseFileSHA256": {
     "licenses/bitset.txt": "409ae7da5df143584d1ae1e94bd0f1d5b3b2d134d1e354cf3160cdbf263849d1",
     "licenses/go.txt": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
@@ -23,9 +20,12 @@
     "licenses/x-text-patents.txt": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
     "licenses/x-text.txt": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
   },
-  "candidateManifestSHA256": "df5f8b6323f560c5db2808d2e2c01d82a0e3f48c0edf26459661241170a905f1",
-  "capabilityProfile": "gds-global-cert-sync-capabilities-v5",
-  "imagePackage": "ghcr.io/joysun99/neptu-cert-sync",
-  "imageTagPrefix": "go-git-",
-  "inputContract": "Reviewed cert-only static binary and public licenses; no application source, settings, credentials, node keys or production data."
+  "platform": "linux/amd64",
+  "schemaVersion": 1,
+  "service": "cert-sync",
+  "sourceCommit": "e18ace73e9d239f2b5d9678fcf91dbf1964f937e",
+  "sourceDirty": false,
+  "sourceTree": "ddf5829a911850fb71fe0fa98994333da8d31962f460418c60a8991fafa0b02d",
+  "sourceTreeAlgorithm": "sha256-git-ls-tree-rz-full-tree",
+  "version": "0.1.0-rc.10"
 }
