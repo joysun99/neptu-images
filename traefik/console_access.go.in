@@ -1,0 +1,103 @@
+package accesslog
+
+import (
+	"encoding/json"
+	"errors"
+	"net"
+	"net/http"
+	"os"
+	"path/filepath"
+	"strings"
+	"time"
+
+	"github.com/google/uuid"
+)
+
+const consoleRequestID = "ConsoleRequestId"
+
+type consoleAccess struct {
+	host      string
+	directory string
+}
+
+type consoleEvent struct {
+	RequestID  string    `json:"requestId"`
+	CreatedAt  time.Time `json:"createdAt"`
+	Method     string    `json:"method"`
+	Status     int       `json:"status"`
+	DurationMS int64     `json:"durationMs"`
+	Proxied    bool      `json:"proxied"`
+}
+
+func newConsoleAccess() (*consoleAccess, error) {
+	host, directory := os.Getenv("NEPTU_CONSOLE_ACCESS_HOST"), os.Getenv("NEPTU_CONSOLE_ACCESS_SPOOL")
+	if host == "" && directory == "" {
+		return nil, nil
+	}
+	info, err := os.Lstat(directory)
+	if host == "" || !strings.Contains(host, ".") || strings.ContainsAny(host, "/: @") || !filepath.IsAbs(directory) ||
+		err != nil || !info.IsDir() || info.Mode().Perm() != 0700 {
+		return nil, errors.New("Console access logging requires its host and a private 0700 spool directory")
+	}
+	return &consoleAccess{host: host, directory: directory}, nil
+}
+
+func (c *consoleAccess) matches(authority string) bool {
+	if c == nil {
+		return false
+	}
+	host, _ := silentSplitHostPort(authority)
+	return strings.EqualFold(strings.TrimSuffix(host, "."), c.host)
+}
+
+func (c *consoleAccess) start(req *http.Request, core CoreLogData) {
+	id := uuid.NewString()
+	core[consoleRequestID] = id
+	req.Header.Set("X-Request-Id", id)
+	req.Header.Del("X-Real-Ip")
+	if ip, _, err := net.SplitHostPort(req.RemoteAddr); err == nil && net.ParseIP(ip) != nil {
+		req.Header.Set("X-Real-Ip", ip)
+	}
+}
+
+func (c *consoleAccess) event(id string, core CoreLogData, status int, duration time.Duration) consoleEvent {
+	method, _ := core[RequestMethod].(string)
+	switch method {
+	case http.MethodGet, http.MethodHead, http.MethodPost, http.MethodPut, http.MethodPatch, http.MethodDelete, http.MethodOptions:
+	default:
+		method = "OTHER"
+	}
+	if status < 100 || status > 599 {
+		status = 499
+	}
+	origin, _ := core[OriginStatus].(int)
+	return consoleEvent{RequestID: id, CreatedAt: core[StartUTC].(time.Time), Method: method, Status: status,
+		DurationMS: min(max(duration.Milliseconds(), 0), 2147483647), Proxied: origin > 0}
+}
+
+func (c *consoleAccess) persist(event consoleEvent) error {
+	file, err := os.CreateTemp(c.directory, "."+event.RequestID+"-*")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(file.Name())
+	err = json.NewEncoder(file).Encode(event)
+	if err == nil {
+		err = file.Sync()
+	}
+	if closeErr := file.Close(); err == nil {
+		err = closeErr
+	}
+	if err != nil {
+		return err
+	}
+	if err := os.Rename(file.Name(), filepath.Join(c.directory, event.RequestID+".json")); err != nil {
+		return err
+	}
+	directory, err := os.Open(c.directory)
+	if err != nil {
+		return err
+	}
+	defer directory.Close()
+	return directory.Sync()
+}

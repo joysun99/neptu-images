@@ -1,0 +1,35 @@
+--- a/pkg/middlewares/accesslog/logger.go
++++ b/pkg/middlewares/accesslog/logger.go
+@@ -67,0 +68 @@
++	consoleAccess *consoleAccess
+@@ -78,0 +80,7 @@
++	consoleAccess, err := newConsoleAccess()
++	if err != nil {
++		return nil, err
++	}
++	if consoleAccess != nil && config.Format != JSONFormat {
++		return nil, fmt.Errorf("Console access logging requires JSON format")
++	}
+@@ -150,0 +159 @@
++		consoleAccess:  consoleAccess,
+@@ -191 +200,2 @@
+-	if !observability.AccessLogsEnabled(req.Context()) {
++	console := h.consoleAccess.matches(req.Host)
++	if !console && !observability.AccessLogsEnabled(req.Context()) {
+@@ -203,0 +214,4 @@
++	if console {
++		h.consoleAccess.start(req, core)
++	}
++
+@@ -309,0 +324,11 @@
++		}
++
++		if console {
++			event := h.consoleAccess.event(core[consoleRequestID].(string), core, capt.StatusCode(), time.Since(now))
++			persisted := h.consoleAccess.persist(event) == nil
++			h.mu.Lock()
++			h.logger.WithFields(logrus.Fields{consoleRequestID: event.RequestID, StartUTC: event.CreatedAt,
++				RequestMethod: event.Method, DownstreamStatus: event.Status, "DurationMS": event.DurationMS,
++				"ConsoleProxied": event.Proxied, "ConsoleSpoolPersisted": persisted}).Info()
++			h.mu.Unlock()
++			return

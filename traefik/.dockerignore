@@ -1,3 +1,5 @@
 *
 !Dockerfile
 !go-module-download.sh
+!console_access.go.in
+!traefik-accesslog.patch
