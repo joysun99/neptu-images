@@ -1,10 +1,10 @@
 {
-  "binaryBytes": 11387040,
-  "binarySHA256": "a5713e6b581f079085690192f18f6bd36d08ec6068a37eb79aa62e37caedff3b",
-  "binaryURL": "https://github.com/joysun99/neptu-images/releases/download/cert-sync-input-e18ace7/gds-cert-linux-amd64",
-  "candidateManifestSHA256": "b7c11bbf2a523e860b28b08cda75c707d48a6568f14794f2b7d8312f4408f9c3",
+  "binaryBytes": 11399328,
+  "binarySHA256": "9f7a64d302587207dd772f1b94718bacae233c49d0d5e744046e680847c422c0",
+  "binaryURL": "https://github.com/joysun99/neptu-images/releases/download/cert-sync-input-3d758fd/gds-cert-linux-amd64",
+  "candidateManifestSHA256": "b2d48a0db86b5baa2d944db6adce8dc4a61cdc7e4ff67a248cc1b888513c635d",
   "capabilityProfile": "gds-global-cert-sync-capabilities-v5",
-  "createdAt": 1795341275,
+  "createdAt": 1796095001,
   "goVersion": "go1.27.3",
   "imagePackage": "ghcr.io/joysun99/neptu-cert-sync",
   "imageTagPrefix": "go-git-",
@@ -23,9 +23,9 @@
   "platform": "linux/amd64",
   "schemaVersion": 1,
   "service": "cert-sync",
-  "sourceCommit": "e18ace73e9d239f2b5d9678fcf91dbf1964f937e",
+  "sourceCommit": "3d758fd82b253643b02baa782c174e8afb0f6e0d",
   "sourceDirty": false,
-  "sourceTree": "ddf5829a911850fb71fe0fa98994333da8d31962f460418c60a8991fafa0b02d",
+  "sourceTree": "4937faca1e2887bdb57c70920577e03eebaa714bd81d91cc79a515550af63e76",
   "sourceTreeAlgorithm": "sha256-git-ls-tree-rz-full-tree",
-  "version": "0.1.0-rc.10"
+  "version": "0.1.0-console.rc.1"
 }
